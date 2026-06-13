@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Based University Sticker Recognition System Using Image Classification</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>AI-Based University Sticker Recognition System Using Image Classification</h1>
+
+        <p>
+            Recognizing Student, Staff and Non-Sticker Vehicles Using Artificial Intelligence
+        </p>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="detect.html">Detection</a>
+            <a href="about.html">About</a>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <h2>Vehicle Sticker Detection</h2>
+
+        <p>
+            Upload a vehicle sticker image and click the Detect Sticker button
+            to identify the sticker category.
+        </p>
+
+        <input
+            type="file"
+            id="imageUpload"
+            accept="image/*">
+
+        <br><br>
+
+        <img
+            id="previewImage"
+            alt="Image Preview">
+
+        <br><br>
+
+        <button onclick="detectSticker()">
+            Detect Sticker
+        </button>
+
+        <div class="result-card">
+
+            <h2>Prediction Result</h2>
+
+            <!-- Student Sticker -->
+            <div class="prediction">
+                Student Sticker :
+                <span id="student">0%</span>
+            </div>
+
+            <div class="bar">
+                <div id="studentBar" class="fill"></div>
+            </div>
+
+            <!-- Staff Sticker -->
+            <div class="prediction">
+                Staff Sticker :
+                <span id="staff">0%</span>
+            </div>
+
+            <div class="bar">
+                <div id="staffBar" class="fill"></div>
+            </div>
+
+            <!-- No Sticker -->
+            <div class="prediction">
+                No Sticker :
+                <span id="nosticker">0%</span>
+            </div>
+
+            <div class="bar">
+                <div id="nostickerBar" class="fill"></div>
+            </div>
+
+            <br>
+
+            <h2>Final Prediction</h2>
+
+            <div id="finalPrediction" class="final-result">
+                Waiting for Detection...
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- TensorFlow.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+
+    <!-- Teachable Machine -->
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+
+    <!-- Custom Script -->
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>
